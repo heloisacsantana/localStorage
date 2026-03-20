@@ -1,0 +1,570 @@
+/* ============================================
+   GERENCIADOR DE TAREFAS - ESTILOS CSS
+   ============================================ */
+
+/* ============================================
+   VARIÁVEIS E RESET
+   ============================================ */
+
+:root {
+    /* Cores Primárias */
+    --cor-primaria: #6366f1;
+    --cor-primaria-claro: #818cf8;
+    --cor-primaria-escuro: #4f46e5;
+    
+    /* Cores Secundárias */
+    --cor-sucesso: #10b981;
+    --cor-sucesso-claro: #6ee7b7;
+    --cor-erro: #ef4444;
+    --cor-erro-claro: #fca5a5;
+    --cor-info: #3b82f6;
+    
+    /* Cores Neutras */
+    --cor-fundo: #f8fafc;
+    --cor-fundo-card: #ffffff;
+    --cor-texto: #1e293b;
+    --cor-texto-claro: #64748b;
+    --cor-borda: #e2e8f0;
+    --cor-borda-escura: #cbd5e1;
+    
+    /* Espaçamento */
+    --espacamento-xs: 0.5rem;
+    --espacamento-sm: 1rem;
+    --espacamento-md: 1.5rem;
+    --espacamento-lg: 2rem;
+    --espacamento-xl: 3rem;
+    
+    /* Tipografia */
+    --fonte-familia: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --fonte-tamanho-base: 16px;
+    --fonte-tamanho-sm: 0.875rem;
+    --fonte-tamanho-lg: 1.125rem;
+    --fonte-tamanho-xl: 1.875rem;
+    
+    /* Sombras */
+    --sombra-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --sombra-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --sombra-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --sombra-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    
+    /* Transições */
+    --transicao-rapida: 150ms ease-in-out;
+    --transicao-normal: 300ms ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--fonte-familia);
+    font-size: var(--fonte-tamanho-base);
+    color: var(--cor-texto);
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 100vh;
+    padding: var(--espacamento-md);
+}
+
+/* ============================================
+   CONTAINER E LAYOUT
+   ============================================ */
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--cor-fundo-card);
+    border-radius: 16px;
+    box-shadow: var(--sombra-lg);
+    overflow: hidden;
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-primaria-claro) 100%);
+    color: white;
+    padding: var(--espacamento-xl) var(--espacamento-lg);
+    text-align: center;
+    box-shadow: var(--sombra-md);
+}
+
+.header h1 {
+    font-size: var(--fonte-tamanho-xl);
+    font-weight: 700;
+    margin-bottom: var(--espacamento-xs);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    font-size: var(--fonte-tamanho-sm);
+    opacity: 0.95;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+/* ============================================
+   INPUT SECTION
+   ============================================ */
+
+.input-section {
+    padding: var(--espacamento-lg);
+    background: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.input-wrapper {
+    display: flex;
+    gap: var(--espacamento-sm);
+    margin-bottom: var(--espacamento-md);
+}
+
+.input-tarefa {
+    flex: 1;
+    padding: var(--espacamento-sm) var(--espacamento-md);
+    border: 2px solid var(--cor-borda);
+    border-radius: 10px;
+    font-size: var(--fonte-tamanho-base);
+    font-family: var(--fonte-familia);
+    transition: all var(--transicao-normal);
+    background: white;
+    color: var(--cor-texto);
+}
+
+.input-tarefa:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    background: white;
+}
+
+.input-tarefa::placeholder {
+    color: var(--cor-texto-claro);
+}
+
+/* ============================================
+   BOTÕES
+   ============================================ */
+
+.btn {
+    padding: var(--espacamento-sm) var(--espacamento-md);
+    border: none;
+    border-radius: 10px;
+    font-size: var(--fonte-tamanho-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transicao-normal);
+    font-family: var(--fonte-familia);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacamento-xs);
+    white-space: nowrap;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* Botão Adicionar */
+.btn-adicionar {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-primaria-claro) 100%);
+    color: white;
+    box-shadow: var(--sombra-md);
+}
+
+.btn-adicionar:hover {
+    background: linear-gradient(135deg, var(--cor-primaria-escuro) 0%, var(--cor-primaria) 100%);
+    box-shadow: var(--sombra-lg);
+    transform: translateY(-2px);
+}
+
+/* Botão Remover Tarefa */
+.btn-remover {
+    background: transparent;
+    color: var(--cor-erro);
+    border: 2px solid var(--cor-erro-claro);
+    padding: var(--espacamento-xs) var(--espacamento-sm);
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all var(--transicao-rapida);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.btn-remover:hover {
+    background: var(--cor-erro-claro);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Botão Limpar */
+.btn-limpar {
+    background: linear-gradient(135deg, var(--cor-erro) 0%, #f87171 100%);
+    color: white;
+    width: 100%;
+    box-shadow: var(--sombra-md);
+}
+
+.btn-limpar:hover {
+    background: linear-gradient(135deg, #dc2626 0%, var(--cor-erro) 100%);
+    box-shadow: var(--sombra-lg);
+    transform: translateY(-2px);
+}
+
+.btn-limpar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   MENSAGENS
+   ============================================ */
+
+.info-text {
+    font-size: var(--fonte-tamanho-sm);
+    padding: var(--espacamento-sm);
+    border-radius: 8px;
+    text-align: center;
+    min-height: 1.5rem;
+    animation: fadeIn 0.3s ease-in;
+}
+
+.info-text.sucesso {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--cor-sucesso);
+    border: 1px solid var(--cor-sucesso-claro);
+}
+
+.info-text.erro {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--cor-erro);
+    border: 1px solid var(--cor-erro-claro);
+}
+
+.info-text.info {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--cor-info);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   TASKS SECTION
+   ============================================ */
+
+.tasks-section {
+    padding: var(--espacamento-lg);
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--espacamento-md);
+    padding-bottom: var(--espacamento-md);
+    border-bottom: 2px solid var(--cor-borda);
+}
+
+.tasks-header h2 {
+    font-size: var(--fonte-tamanho-lg);
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+
+.task-count {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-primaria-claro) 100%);
+    color: white;
+    padding: var(--espacamento-xs) var(--espacamento-sm);
+    border-radius: 20px;
+    font-size: var(--fonte-tamanho-sm);
+    font-weight: 700;
+    min-width: 32px;
+    text-align: center;
+}
+
+/* ============================================
+   TASKS LIST
+   ============================================ */
+
+.tasks-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-md);
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--espacamento-md);
+    background: var(--cor-fundo);
+    border: 2px solid var(--cor-borda);
+    border-radius: 12px;
+    transition: all var(--transicao-normal);
+    animation: slideIn 0.3s ease-out;
+}
+
+.task-item:hover {
+    border-color: var(--cor-primaria);
+    box-shadow: var(--sombra-md);
+    background: white;
+}
+
+.task-item.concluida {
+    opacity: 0.7;
+    background: rgba(16, 185, 129, 0.05);
+    border-color: var(--cor-sucesso-claro);
+}
+
+.task-item.concluida .task-titulo {
+    text-decoration: line-through;
+    color: var(--cor-texto-claro);
+}
+
+.task-content {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espacamento-md);
+    flex: 1;
+}
+
+.task-checkbox {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: var(--cor-sucesso);
+    margin-top: 2px;
+    flex-shrink: 0;
+    transition: all var(--transicao-rapida);
+}
+
+.task-checkbox:hover {
+    transform: scale(1.1);
+}
+
+.task-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-xs);
+    flex: 1;
+}
+
+.task-titulo {
+    font-size: var(--fonte-tamanho-base);
+    font-weight: 500;
+    color: var(--cor-texto);
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.task-data {
+    font-size: var(--fonte-tamanho-sm);
+    color: var(--cor-texto-claro);
+    font-weight: 400;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state {
+    text-align: center;
+    padding: var(--espacamento-xl) var(--espacamento-lg);
+    color: var(--cor-texto-claro);
+}
+
+.empty-state p {
+    font-size: var(--fonte-tamanho-lg);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+/* ============================================
+   ACTIONS SECTION
+   ============================================ */
+
+.actions-section {
+    padding: var(--espacamento-lg);
+    background: var(--cor-fundo);
+    border-top: 1px solid var(--cor-borda);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    background: var(--cor-fundo);
+    padding: var(--espacamento-md) var(--espacamento-lg);
+    text-align: center;
+    border-top: 1px solid var(--cor-borda);
+    font-size: var(--fonte-tamanho-sm);
+    color: var(--cor-texto-claro);
+}
+
+/* ============================================
+   RESPONSIVIDADE
+   ============================================ */
+
+@media (max-width: 640px) {
+    body {
+        padding: var(--espacamento-sm);
+    }
+
+    .container {
+        border-radius: 12px;
+    }
+
+    .header {
+        padding: var(--espacamento-lg) var(--espacamento-md);
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .input-wrapper {
+        flex-direction: column;
+    }
+
+    .btn-adicionar {
+        width: 100%;
+    }
+
+    .input-tarefa {
+        width: 100%;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--espacamento-md);
+    }
+
+    .task-content {
+        width: 100%;
+    }
+
+    .btn-remover {
+        align-self: flex-end;
+    }
+
+    .tasks-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--espacamento-sm);
+    }
+
+    .task-count {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --espacamento-lg: 1.5rem;
+        --espacamento-md: 1rem;
+        --fonte-tamanho-xl: 1.5rem;
+    }
+
+    .header h1 {
+        font-size: 1.25rem;
+    }
+
+    .subtitle {
+        font-size: 0.75rem;
+    }
+
+    .tasks-header h2 {
+        font-size: 1rem;
+    }
+
+    .task-titulo {
+        font-size: 0.95rem;
+    }
+}
+
+/* ============================================
+   MODO ESCURO (Opcional - Futuro)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --cor-fundo: #0f172a;
+        --cor-fundo-card: #1e293b;
+        --cor-texto: #f1f5f9;
+        --cor-texto-claro: #cbd5e1;
+        --cor-borda: #334155;
+        --cor-borda-escura: #475569;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f172a 0%, #1a1f35 100%);
+    }
+
+    .input-tarefa {
+        background: #334155;
+        color: #f1f5f9;
+    }
+
+    .input-tarefa:focus {
+        background: #334155;
+    }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        max-width: 100%;
+    }
+
+    .input-section,
+    .actions-section,
+    .btn-remover {
+        display: none;
+    }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas - Lista Diária</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📋 Minha Lista de Tarefas</h1>
+            <p class="subtitle">Organize seu dia de forma simples e eficiente</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="inputTarefa" 
+                    class="input-tarefa" 
+                    placeholder="Digite uma nova tarefa..."
+                    autocomplete="off"
+                >
+                <button class="btn btn-adicionar" onclick="adicionarTarefa()">
+                    <span>+ Adicionar</span>
+                </button>
+            </div>
+            <p class="info-text" id="infoText"></p>
+        </section>
+
+        <!-- Tasks List Section -->
+        <section class="tasks-section">
+            <div class="tasks-header">
+                <h2>Tarefas Pendentes</h2>
+                <span class="task-count" id="taskCount">0</span>
+            </div>
+            
+            <ul class="tasks-list" id="tarefasList">
+                <li class="empty-state">
+                    <p>Nenhuma tarefa adicionada ainda. Comece agora! 🚀</p>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Actions Section -->
+        <section class="actions-section">
+            <button class="btn btn-limpar" onclick="limparTodasTarefas()">
+                🗑️ Limpar Todas as Tarefas
+            </button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Suas tarefas são salvas automaticamente no seu navegador</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
